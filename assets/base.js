@@ -27,6 +27,25 @@ if(g){
     document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
   draw();
 }
+// Welcome: the logo film plays once, without sound, and rests on the finished logo.
+// Visitors who ask for less movement, or whose phone blocks autoplay, see the finished logo straight away.
+const film=$('#film');
+if(film){
+  const still=()=>{film.autoplay=false;film.pause();film.poster=film.dataset.end;film.load()};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)still();
+  else{film.muted=true;film.play().catch(e=>{if(e.name==='NotAllowedError')still()})}
+  film.addEventListener('error',()=>{film.poster=film.dataset.end});
+}
+// Welcome, review only: colour versions. Add ?colour=navy to a link to open that version.
+const cs=$('.colours');
+if(cs){
+  const set=c=>{const b=cs.querySelector(`[data-c="${c}"]`);if(!b)return;document.documentElement.dataset.colour=c;
+    cs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  set(new URLSearchParams(location.search).get('colour')||'plum');
+  if(self!==top)cs.remove(); // hidden inside the comparison page
+  cs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.c);
+    const u=new URL(location);u.searchParams.set('colour',b.dataset.c);history.replaceState(null,'',u)});
+}
 const m=$('.menu'),n=$('#nav');
 if(m){m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'};
   n.addEventListener('click',e=>{if(e.target.closest('a')&&n.classList.contains('open'))m.click()})}
