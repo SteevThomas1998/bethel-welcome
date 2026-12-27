@@ -61,7 +61,11 @@ const meeting=d=>{const w=d.getUTCDay();
   if(w===6&&thirdSaturday)return d.getUTCDate()>14&&d.getUTCDate()<22?{c:'sat',i:'flame',s:'Youth',t:'evening',name:'Youth Ministry',from:Infinity,to:1320,time:'evening',where:'Ring us for the time and place.'}:undefined;
   if(w===6&&d.getUTCDate()<=7)return{c:'sat',i:'flame',s:'Youth',t:'2 pm',name:'ECHO Youth Meeting',from:840,to:1020,time:'2 to 5 pm',where:'Ring us to ask where we are meeting.',verse:'“Let no man despise your youth; but be an example to those who believe, in word, in your way of life, in love, in spirit, in faith, and in purity.”',ref:'1 Timothy 4:12'}};
 const ukNow=()=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
-const nextMeeting=u=>{const mins=u.hour*60+u.minute;
+// Welcome: one-off meetings, shown from now until the end of their last day. Add more to the list.
+const oneOffs=thirdSaturday?[{first:Date.UTC(2026,11,31),last:Date.UTC(2027,0,1),name:'New Year’s Meeting',dates:'Thursday 31 December to Friday 1 January',where:'Ring us for the time and place.'}]:[];
+const nextMeeting=u=>{const mins=u.hour*60+u.minute,now=Date.UTC(u.year,u.month-1,u.day),one=oneOffs.find(o=>now<=o.last),reg=nextRegular(u,mins);
+  return one&&one.first<=+reg.d?{...one,d:new Date(Math.max(one.first,now)),on:false}:reg};
+const nextRegular=(u,mins)=>{
   for(let k=0;k<30;k++){const d=new Date(Date.UTC(u.year,u.month-1,u.day+k)),m=meeting(d);if(m&&!overridden(d)&&(k||mins<m.to))return{...m,d,on:!k&&mins>=m.from}}};
 const longDate=d=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(d);
 const nb=t=>t.replace(/ (am|pm)/g,'\u00a0$1');
@@ -70,8 +74,12 @@ const setAction=(a,map)=>{a.href=map?MAPS:RING;a.textContent=map?'Get directions
 const nx=$('#next');
 if(nx){const u=ukNow(),m=nextMeeting(u),days=Math.round((m.d-Date.UTC(u.year,u.month-1,u.day))/864e5);
   nx.querySelector('.lab').textContent=m.on?'On now':'Next meeting: '+(days===0?'today':days===1?'tomorrow':`in ${days} days`);
-  nx.querySelector('h2,h3').textContent=m.name;nx.querySelector('.day').textContent=longDate(m.d)+', '+nb(m.time);
+  nx.querySelector('h2,h3').textContent=m.name;nx.querySelector('.day').textContent=m.dates||longDate(m.d)+', '+nb(m.time);
   nx.querySelector('.where').textContent=m.where;setAction(nx.querySelector('.btn'),m.map)}
+
+// Events: when a listed event is over, show the "no dates" line instead
+document.querySelectorAll('[data-until]').forEach(e=>{const u=ukNow();
+  if(`${u.year}-${pad(u.month)}-${pad(u.day)}`>e.dataset.until){e.hidden=true;e.nextElementSibling.hidden=false}});
 
 // Lighthouse: plan your Sunday
 const plan=$('#plan');
