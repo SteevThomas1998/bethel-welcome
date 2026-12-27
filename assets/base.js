@@ -34,17 +34,7 @@ if(film){
   const still=()=>{film.autoplay=false;film.pause();film.poster=film.dataset.end;film.load()};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)still();
   else{film.muted=true;film.play().catch(e=>{if(e.name==='NotAllowedError')still()})}
-  film.addEventListener('error',()=>{film.poster=film.dataset.end});
-}
-// Welcome, review only: colour versions. Add ?colour=navy to a link to open that version.
-const cs=$('.colours');
-if(cs){
-  const set=c=>{const b=cs.querySelector(`[data-c="${c}"]`);if(!b)return;document.documentElement.dataset.colour=c;
-    cs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-  set(new URLSearchParams(location.search).get('colour')||'plum');
-  if(self!==top)cs.remove(); // hidden inside the comparison page
-  cs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.c);
-    const u=new URL(location);u.searchParams.set('colour',b.dataset.c);history.replaceState(null,'',u)});
+  film.querySelector('source:last-of-type').addEventListener('error',()=>{film.poster=film.dataset.end});
 }
 const m=$('.menu'),n=$('#nav');
 if(m){m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'};
@@ -77,7 +67,7 @@ const setAction=(a,map)=>{a.href=map?MAPS:RING;a.textContent=map?'Get directions
 const nx=$('#next');
 if(nx){const u=ukNow(),m=nextMeeting(u),days=Math.round((m.d-Date.UTC(u.year,u.month-1,u.day))/864e5);
   nx.querySelector('.lab').textContent=m.on?'On now':'Next meeting: '+(days===0?'today':days===1?'tomorrow':`in ${days} days`);
-  nx.querySelector('h2').textContent=m.name;nx.querySelector('.day').textContent=longDate(m.d)+', '+nb(m.time);
+  nx.querySelector('h2,h3').textContent=m.name;nx.querySelector('.day').textContent=longDate(m.d)+', '+nb(m.time);
   nx.querySelector('.where').textContent=m.where;setAction(nx.querySelector('.btn'),m.map)}
 
 // Lighthouse: plan your Sunday

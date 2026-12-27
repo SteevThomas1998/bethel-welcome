@@ -1,15 +1,1 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Draft: Welcome design: four colour versions</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Source+Sans+3:wght@400;700&amp;display=swap"><style>
-*{box-sizing:border-box;min-width:0}body{margin:0;font:18px/1.5 "Source Sans 3",sans-serif;color:#1c1c1c;background:#ececec}
-header,main{width:min(1500px,100% - 40px);margin:auto}header{padding:36px 0 28px}h1,h2{font-family:"Source Serif 4",serif;font-weight:600;line-height:1.15;margin:0}h1{font-size:clamp(30px,3vw,42px);margin-bottom:8px}h2{font-size:28px}p{margin:0;max-width:62ch}
-main{display:grid;grid-template-columns:1fr 1fr;gap:48px 36px;padding-bottom:60px}.head{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:end;margin-bottom:14px}
-a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:#1c1c1c;color:#fff;font-weight:700;text-decoration:none}a:focus-visible{outline:3px solid #d07a00;outline-offset:3px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:16px;align-items:start}.f{overflow:hidden;background:#fff}.d{aspect-ratio:1360/1500}.m{aspect-ratio:390/1560}iframe{border:0;display:block;transform-origin:0 0}.d iframe{width:1360px;height:1500px}.m iframe{width:390px;height:1560px}
-@media(max-width:900px){main{grid-template-columns:1fr}}</style></head><body>
-<header><h1>Welcome design: four colour versions</h1><p>The wording and layout are the same in each. You can scroll inside each screen, or open one at full size.</p></header><main></main>
-<script>{
-const v=[["plum","Plum","Plum and gold, the colours so far."],["navy","Navy","Navy and gold, taken from your logo and the video."],["olive","Olive","Olive green and gold, after the olive branch border."],["cream","Cream","A light version: cream, navy and olive green."]];
-document.querySelector('main').innerHTML=v.map(([c,t,p])=>`<section><div class="head"><div><h2>${t}</h2><p>${p}</p></div><a href="./?colour=${c}" aria-label="Open ${t} at full size">Open ${t}</a></div><div class="pair"><div class="f d"><iframe src="./?colour=${c}" title="${t} on a computer"></iframe></div><div class="f m"><iframe src="./?colour=${c}" title="${t} on a phone"></iframe></div></div></section>`).join('');
-const fit=()=>document.querySelectorAll('.f').forEach(f=>f.firstChild.style.transform=`scale(${f.clientWidth/(f.classList.contains('d')?1360:390)})`);
-addEventListener('resize',fit);fit();
-}</script></body></html>
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=./"><title>Bethel Prayer Fellowship</title></head><body><p><a href="./">Open the Welcome design</a></p></body></html>
