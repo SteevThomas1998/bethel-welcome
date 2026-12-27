@@ -53,9 +53,12 @@ if(f){
 const changes={}, everyYear={'12-25':'Ring to check','01-01':'Ring to check'};
 const pad=n=>String(n).padStart(2,'0');
 const overridden=d=>{const md=`${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;return changes[`${d.getUTCFullYear()}-${md}`]||everyYear[md]};
+const thirdSaturday=!!$('[data-youth=third]');
 const meeting=d=>{const w=d.getUTCDay();
   if(w===0)return{c:'sun',i:'book',s:'Service',t:'10 am',name:'Sunday Service',from:600,to:750,time:'10 am to 12:30 pm',where:'Larwood School, SG1\u00a05BZ. Sunday School is at 9:15 am.',map:true,verse:'“Let the word of Christ dwell in you richly; in all wisdom teaching and admonishing one another with psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord.”',ref:'Colossians 3:16'};
   if(w===5)return{c:'fri',i:'house',s:'Prayer',t:'7:30 pm',name:'Evening Meeting and Fasting Prayer',from:1170,to:1230,time:'7:30 to 8:30 pm',where:'House cottage meeting. Ring us for the address.',verse:'“For where two or three are gathered together in my name, there I am in the middle of them.”',ref:'Matthew 18:20'};
+  // Welcome uses the church's new youth pattern: third Saturday, evening. When the time is known, set from, to (minutes after midnight) and time.
+  if(w===6&&thirdSaturday)return d.getUTCDate()>14&&d.getUTCDate()<22?{c:'sat',i:'flame',s:'Youth',t:'evening',name:'Youth Ministry',from:Infinity,to:1320,time:'evening',where:'Ring us for the time and place.'}:undefined;
   if(w===6&&d.getUTCDate()<=7)return{c:'sat',i:'flame',s:'Youth',t:'2 pm',name:'ECHO Youth Meeting',from:840,to:1020,time:'2 to 5 pm',where:'Ring us to ask where we are meeting.',verse:'“Let no man despise your youth; but be an example to those who believe, in word, in your way of life, in love, in spirit, in faith, and in purity.”',ref:'1 Timothy 4:12'}};
 const ukNow=()=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
 const nextMeeting=u=>{const mins=u.hour*60+u.minute;
