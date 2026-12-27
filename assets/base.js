@@ -85,12 +85,12 @@ if(vs){
     peace:['“Peace I leave with you. My peace I give to you; not as the world gives, give I to you. Don’t let your heart be troubled, neither let it be fearful.”','John 14:27','A still lake at sunrise'],
     hope:['“Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope, in the power of the Holy Spirit.”','Romans 15:13','Sunlight over green hills'],
     strength:['“Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.”','Isaiah 41:10','A tall rock face against a blue sky']};
-  const im=vs.querySelector('img');let loaded=false;
-  const choose=k=>{const[t,r,alt]=V[k];im.src=`assets/${k}.webp`;im.alt=alt;vs.querySelector('blockquote').textContent=t;vs.querySelector('.ref').textContent=r;
+  const im=vs.querySelector('img');let loaded=false; // Welcome has no photos, so im is empty there
+  const choose=k=>{const[t,r,alt]=V[k];if(im){im.src=`assets/${k}.webp`;im.alt=alt}vs.querySelector('blockquote').textContent=t;vs.querySelector('.ref').textContent=r;
     vs.querySelector('[data-pray]').dataset.pray=`Please pray for me. I need ${k}.`;
     vs.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))};
   vs.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)});
-  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!loaded){loaded=true;o.disconnect();Object.keys(V).forEach(k=>{new Image().src=`assets/${k}.webp`})}},{rootMargin:'600px'}).observe(vs);
+  if(im)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!loaded){loaded=true;o.disconnect();Object.keys(V).forEach(k=>{new Image().src=`assets/${k}.webp`})}},{rootMargin:'600px'}).observe(vs);
 }
 
 // "Ask us to pray" links open the form with the message started
